@@ -1,0 +1,10 @@
+.vscode/**
+.vscode-test/**
+test/**
+**/*.map
+**/*.ts
+.gitignore
+.eslintrc*
+package-lock.json
+DEBUG.md
+**/.DS_Store

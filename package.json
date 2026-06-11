@@ -1,0 +1,102 @@
+{
+    "name": "markdown-image-uploader",
+    "displayName": "Markdown Image Uploader",
+    "description": "自动上传 Markdown 文件中的本地图片到 CloudFlare ImgBed 图床",
+    "version": "1.1.0",
+    "publisher": "hopesy",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onLanguage:markdown"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [{
+            "command": "markdown-image-uploader.uploadImages",
+            "title": "Upload Images to ImgBed"
+        }],
+        "menus": {
+            "editor/context": [{
+                "when": "editorLangId == markdown",
+                "command": "markdown-image-uploader.uploadImages",
+                "group": "navigation"
+            }]
+        },
+        "configuration": {
+            "title": "Markdown Image Uploader",
+            "properties": {
+                "markdownImageUploader.baseUrl": {
+                    "type": "string",
+                    "default": "",
+                    "description": "CloudFlare ImgBed 图床地址，例如 https://your.domain（结尾不要带 /upload）"
+                },
+                "markdownImageUploader.authCode": {
+                    "type": "string",
+                    "default": "",
+                    "description": "上传认证码或 API Token（需具备上传权限）"
+                },
+                "markdownImageUploader.uploadChannel": {
+                    "type": "string",
+                    "default": "",
+                    "enum": [
+                        "",
+                        "telegram",
+                        "cfr2",
+                        "s3",
+                        "discord",
+                        "huggingface",
+                        "webdav"
+                    ],
+                    "description": "（可选）上传渠道，留空则使用服务器默认渠道（telegram）"
+                },
+                "markdownImageUploader.uploadFolder": {
+                    "type": "string",
+                    "default": "",
+                    "description": "（可选）上传目录（相对路径），例如 img/test，留空则上传到根目录"
+                },
+                "markdownImageUploader.clearImageDescription": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "（可选）上传时清空图片描述（方括号内的内容）"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "pretest": "npm run lint",
+        "test": "node ./test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.74.0",
+        "@types/glob": "^8.0.0",
+        "@types/mocha": "^10.0.1",
+        "@types/node": "16.x",
+        "eslint": "^8.28.0",
+        "glob": "^8.0.3",
+        "mocha": "^10.1.0",
+        "typescript": "^4.9.3",
+        "@vscode/test-electron": "^2.2.0"
+    },
+    "dependencies": {
+        "axios": "^0.27.2",
+        "form-data": "^4.0.0"
+    },
+    "icon": "icon.png",
+    "repository": {
+        "type": "git",
+        "url": "YOUR_GITHUB_REPO_URL"
+    },
+    "keywords": [
+        "markdown",
+        "image",
+        "upload",
+        "cloudflare",
+        "imgbed",
+        "图床"
+    ]
+}
